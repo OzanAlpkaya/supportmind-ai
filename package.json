@@ -4,8 +4,10 @@
   "private": true,
   "scripts": {
     "dev:web": "npm --prefix apps/web run dev",
+    "demo:web": "npm --prefix apps/web run dev:demo",
     "dev:api": "npm --prefix apps/api run start:dev",
     "build:web": "npm --prefix apps/web run build",
+    "build:demo": "npm --prefix apps/web run build:demo",
     "build:api": "npm --prefix apps/api run build",
     "lint:web": "npm --prefix apps/web run lint",
     "lint:api": "npm --prefix apps/api run lint"

@@ -76,6 +76,24 @@ cd ../web
 npm run dev
 ```
 
+## Interactive Frontend Demo
+
+Run the complete portfolio demo without PostgreSQL, Redis, or an OpenAI API key:
+
+```bash
+npm install --prefix apps/web
+npm run demo:web
+```
+
+Then open `http://localhost:5173` and sign in with the prefilled demo credentials:
+
+- Email: `demo@supportmind.ai`
+- Password: `password123`
+
+Demo mode includes realistic workspace, customer, conversation, knowledge base, dashboard, and
+source-backed AI response fixtures. It is enabled only by `apps/web/.env.demo`; the regular
+`npm run dev:web` command continues to use the NestJS API.
+
 ## Useful API Flows
 
 ### Ask AI

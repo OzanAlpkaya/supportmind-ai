@@ -1,4 +1,13 @@
 import { getAccessToken } from '../auth/tokenStorage';
+import {
+  demoCreateConversation,
+  demoCreateMessage,
+  demoFetchConversation,
+  demoFetchConversations,
+  demoSuggestReply,
+  demoUpdateConversationStatus,
+  isDemoMode,
+} from '../demo/demoApi';
 import type { AiAnswerResponse } from './ai';
 import type { Customer } from './customers';
 
@@ -67,6 +76,10 @@ function getAuthHeaders(workspaceId: string): HeadersInit {
 export async function fetchConversations(
   workspaceId: string,
 ): Promise<ConversationListItem[]> {
+  if (isDemoMode) {
+    return demoFetchConversations();
+  }
+
   const response = await fetch(`${API_BASE_URL}/conversations`, {
     headers: getAuthHeaders(workspaceId),
   });
@@ -82,6 +95,10 @@ export async function fetchConversation(
   workspaceId: string,
   conversationId: string,
 ): Promise<ConversationDetail> {
+  if (isDemoMode) {
+    return demoFetchConversation(conversationId);
+  }
+
   const response = await fetch(`${API_BASE_URL}/conversations/${conversationId}`, {
     headers: getAuthHeaders(workspaceId),
   });
@@ -97,6 +114,10 @@ export async function createConversation(
   workspaceId: string,
   input: CreateConversationInput,
 ): Promise<ConversationWithCustomer> {
+  if (isDemoMode) {
+    return demoCreateConversation(input);
+  }
+
   const response = await fetch(`${API_BASE_URL}/conversations`, {
     method: 'POST',
     headers: {
@@ -118,6 +139,10 @@ export async function updateConversationStatus(
   conversationId: string,
   status: ConversationStatus,
 ): Promise<ConversationDetail> {
+  if (isDemoMode) {
+    return demoUpdateConversationStatus(conversationId, status);
+  }
+
   const response = await fetch(`${API_BASE_URL}/conversations/${conversationId}/status`, {
     method: 'PATCH',
     headers: {
@@ -138,6 +163,10 @@ export async function suggestAiReply(
   workspaceId: string,
   conversationId: string,
 ): Promise<AiAnswerResponse> {
+  if (isDemoMode) {
+    return demoSuggestReply(conversationId);
+  }
+
   const response = await fetch(
     `${API_BASE_URL}/conversations/${conversationId}/ai-suggest-reply`,
     {
@@ -158,6 +187,10 @@ export async function createMessage(
   conversationId: string,
   input: CreateMessageInput,
 ): Promise<Message> {
+  if (isDemoMode) {
+    return demoCreateMessage(conversationId, input);
+  }
+
   const response = await fetch(`${API_BASE_URL}/conversations/${conversationId}/messages`, {
     method: 'POST',
     headers: {

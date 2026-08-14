@@ -1,4 +1,10 @@
 import { getAccessToken } from '../auth/tokenStorage';
+import {
+  demoCreateWorkspace,
+  demoGetCurrentWorkspace,
+  demoGetWorkspaces,
+  isDemoMode,
+} from '../demo/demoApi';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:3000';
 const CURRENT_WORKSPACE_ID_KEY = 'supportmind_current_workspace_id';
@@ -44,6 +50,10 @@ async function authorizedFetch(path: string, options: RequestInit = {}) {
 }
 
 export async function createWorkspace(input: CreateWorkspaceInput): Promise<WorkspaceMembership> {
+  if (isDemoMode) {
+    return demoCreateWorkspace(input);
+  }
+
   const response = await authorizedFetch('/workspaces', {
     method: 'POST',
     body: JSON.stringify(input),
@@ -57,6 +67,10 @@ export async function createWorkspace(input: CreateWorkspaceInput): Promise<Work
 }
 
 export async function getWorkspaces(): Promise<WorkspaceMembership[]> {
+  if (isDemoMode) {
+    return demoGetWorkspaces();
+  }
+
   const response = await authorizedFetch('/workspaces');
 
   if (!response.ok) {
@@ -67,6 +81,10 @@ export async function getWorkspaces(): Promise<WorkspaceMembership[]> {
 }
 
 export async function getCurrentWorkspace(): Promise<WorkspaceMembership> {
+  if (isDemoMode) {
+    return demoGetCurrentWorkspace();
+  }
+
   const response = await authorizedFetch('/workspaces/current');
 
   if (!response.ok) {

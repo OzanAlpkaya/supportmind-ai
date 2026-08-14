@@ -88,7 +88,11 @@ export class DocumentsController {
     @Headers('x-workspace-id') workspaceId: string,
     @Param('id') documentId: string,
   ) {
-    return this.documentsService.rebuildChunks(req.user.id, workspaceId, documentId);
+    return this.documentsService.rebuildChunks(
+      req.user.id,
+      workspaceId,
+      documentId,
+    );
   }
 
   @Get(':id/chunks')
@@ -97,6 +101,10 @@ export class DocumentsController {
     @Headers('x-workspace-id') workspaceId: string,
     @Param('id') documentId: string,
   ) {
-    return this.documentsService.findChunks(req.user.id, workspaceId, documentId);
+    return this.documentsService.findChunks(
+      req.user.id,
+      workspaceId,
+      documentId,
+    );
   }
 }

@@ -1,4 +1,12 @@
 import { getAccessToken, getCurrentWorkspaceId } from '../auth/tokenStorage';
+import {
+  demoCreateDocument,
+  demoDeleteDocument,
+  demoGetDocument,
+  demoGetDocuments,
+  demoUpdateDocument,
+  isDemoMode,
+} from '../demo/demoApi';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:3000';
 
@@ -46,6 +54,10 @@ function getAuthHeaders() {
 }
 
 export async function createDocument(input: CreateDocumentInput): Promise<Document> {
+  if (isDemoMode) {
+    return demoCreateDocument(input);
+  }
+
   const response = await fetch(`${API_BASE_URL}/documents`, {
     method: 'POST',
     headers: getAuthHeaders(),
@@ -60,6 +72,10 @@ export async function createDocument(input: CreateDocumentInput): Promise<Docume
 }
 
 export async function getDocuments(): Promise<Document[]> {
+  if (isDemoMode) {
+    return demoGetDocuments();
+  }
+
   const response = await fetch(`${API_BASE_URL}/documents`, {
     headers: getAuthHeaders(),
   });
@@ -72,6 +88,10 @@ export async function getDocuments(): Promise<Document[]> {
 }
 
 export async function getDocument(documentId: string): Promise<Document> {
+  if (isDemoMode) {
+    return demoGetDocument(documentId);
+  }
+
   const response = await fetch(`${API_BASE_URL}/documents/${documentId}`, {
     headers: getAuthHeaders(),
   });
@@ -87,6 +107,10 @@ export async function updateDocument(
   documentId: string,
   input: UpdateDocumentInput,
 ): Promise<Document> {
+  if (isDemoMode) {
+    return demoUpdateDocument(documentId, input);
+  }
+
   const response = await fetch(`${API_BASE_URL}/documents/${documentId}`, {
     method: 'PATCH',
     headers: getAuthHeaders(),
@@ -101,6 +125,10 @@ export async function updateDocument(
 }
 
 export async function deleteDocument(documentId: string): Promise<Document> {
+  if (isDemoMode) {
+    return demoDeleteDocument(documentId);
+  }
+
   const response = await fetch(`${API_BASE_URL}/documents/${documentId}`, {
     method: 'DELETE',
     headers: getAuthHeaders(),

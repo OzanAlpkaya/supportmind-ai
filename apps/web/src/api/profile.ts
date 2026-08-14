@@ -1,4 +1,5 @@
 import { getAccessToken } from '../auth/tokenStorage';
+import { demoFetchProfile, demoUpdateProfile, isDemoMode } from '../demo/demoApi';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:3000';
 
@@ -30,6 +31,10 @@ function getAuthHeaders(): HeadersInit {
 }
 
 export async function fetchProfile(): Promise<Profile> {
+  if (isDemoMode) {
+    return demoFetchProfile();
+  }
+
   const response = await fetch(`${API_BASE_URL}/profile`, {
     headers: getAuthHeaders(),
   });
@@ -42,6 +47,10 @@ export async function fetchProfile(): Promise<Profile> {
 }
 
 export async function updateProfile(input: UpdateProfileInput): Promise<Profile> {
+  if (isDemoMode) {
+    return demoUpdateProfile(input);
+  }
+
   const response = await fetch(`${API_BASE_URL}/profile`, {
     method: 'PATCH',
     headers: getAuthHeaders(),
