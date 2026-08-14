@@ -144,33 +144,42 @@ export function ConversationDetailPage() {
   }
 
   if (loading) {
-    return <p>Loading conversation...</p>;
+    return (
+      <section className="page-section">
+        <div className="skeleton-card">Loading conversation...</div>
+      </section>
+    );
   }
 
   if (!conversation) {
     return (
-      <main>
-        <Link to="/inbox">Back to inbox</Link>
+      <main className="page-section">
+        <Link to="/inbox" className="subtle-link">
+          ← Back to inbox
+        </Link>
         <h1>Conversation not found</h1>
-        {error && <p className="error-text">{error}</p>}
+        {error && <p className="alert alert-error">{error}</p>}
       </main>
     );
   }
 
   return (
-    <main className="page-section">
-      <Link to="/inbox">Back to inbox</Link>
+    <main className="page-section conversation-page">
+      <Link to="/inbox" className="subtle-link">
+        ← Back to inbox
+      </Link>
 
-      <div className="page-header">
+      <header className="page-header hero-header">
         <div>
+          <div className="eyebrow">Active conversation</div>
           <h1>{conversation.subject ?? 'No subject'}</h1>
           <p>
-            {conversation.customer.name ? `${conversation.customer.name} - ` : ''}
+            {conversation.customer.name ? `${conversation.customer.name} — ` : ''}
             {conversation.customer.email}
           </p>
         </div>
-        <label>
-          Status
+        <label className="conversation-status-control">
+          <span>Status</span>
           <select value={conversation.status} onChange={handleStatusChange}>
             <option value="OPEN">Open</option>
             <option value="PENDING">Pending</option>
@@ -178,64 +187,126 @@ export function ConversationDetailPage() {
             <option value="CLOSED">Closed</option>
           </select>
         </label>
-      </div>
+      </header>
 
-      {error && <p className="error-text">{error}</p>}
+      {error && <p className="alert alert-error">{error}</p>}
 
-      <section className="card stack">
-        <h2>Messages</h2>
-        {conversation.messages.length === 0 ? (
-          <p>No messages yet.</p>
-        ) : (
-          <ul className="message-list">
-            {conversation.messages.map((message) => (
-              <li key={message.id} className="message-item">
-                <strong>{message.sender}</strong>
-                <p>{message.body}</p>
-                <small>{new Date(message.createdAt).toLocaleString()}</small>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+      <div className="conversation-detail-layout">
+        <div className="stack">
+          <section className="panel-card conversation-thread">
+            <div className="panel-heading">
+              <div>
+                <h2>Message history</h2>
+                <p>{conversation.messages.length} messages in this conversation.</p>
+              </div>
+              <span className={`status-badge status-${conversation.status.toLowerCase()}`}>
+                {conversation.status}
+              </span>
+            </div>
 
-      <section className="card stack">
-        <div className="page-header compact">
-          <h2>AI suggested reply</h2>
-          <button type="button" onClick={handleSuggestReply} disabled={suggestingReply}>
-            {suggestingReply ? 'Suggesting...' : 'Suggest AI Reply'}
-          </button>
+            {conversation.messages.length === 0 ? (
+              <div className="empty-state compact">No messages yet.</div>
+            ) : (
+              <ol className="message-list">
+                {conversation.messages.map((message) => (
+                  <li
+                    key={message.id}
+                    className={`message-item message-${message.sender.toLowerCase()}`}
+                  >
+                    <div className="message-meta">
+                      <strong>{message.sender === 'AGENT' ? 'Support agent' : message.sender}</strong>
+                      <small>{new Date(message.createdAt).toLocaleString()}</small>
+                    </div>
+                    <p>{message.body}</p>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </section>
+
+          <section className="panel-card">
+            <div className="panel-heading">
+              <div>
+                <h2>Send a reply</h2>
+                <p>Respond directly or start with the AI-generated draft.</p>
+              </div>
+            </div>
+            <form onSubmit={handleSendMessage} className="form-stack message-compose-form">
+              <label className="field-label" htmlFor="sender">
+                Sender
+                <select id="sender" value={sender} onChange={handleSenderChange}>
+                  <option value="AGENT">Agent</option>
+                  <option value="CUSTOMER">Customer</option>
+                  <option value="SYSTEM">System</option>
+                </select>
+              </label>
+
+              <label className="field-label" htmlFor="message-body">
+                Message
+                <textarea
+                  id="message-body"
+                  value={body}
+                  onChange={handleBodyChange}
+                  rows={5}
+                  placeholder="Write a helpful response..."
+                />
+              </label>
+
+              <button
+                type="submit"
+                className="button button-primary"
+                disabled={sendingMessage || !body.trim()}
+              >
+                {sendingMessage ? 'Sending...' : 'Send message'}
+              </button>
+            </form>
+          </section>
         </div>
-        {suggestedReply ? (
-          <>
-            <p>{suggestedReply}</p>
-            <button type="button" onClick={handleUseSuggestedReply} className="secondary-button">
-              Use in message box
-            </button>
-          </>
-        ) : (
-          <p>No suggestion yet.</p>
-        )}
-      </section>
 
-      <section className="card stack">
-        <h2>Add message</h2>
-        <form onSubmit={handleSendMessage} className="stack">
-          <label htmlFor="sender">Sender</label>
-          <select id="sender" value={sender} onChange={handleSenderChange}>
-            <option value="AGENT">Agent</option>
-            <option value="CUSTOMER">Customer</option>
-            <option value="SYSTEM">System</option>
-          </select>
+        <aside className="panel-card ai-suggestion-panel">
+          <div className="panel-heading">
+            <div>
+              <div className="eyebrow">RAG copilot</div>
+              <h2>AI suggested reply</h2>
+              <p>Draft a response grounded in published workspace documents.</p>
+            </div>
+          </div>
 
-          <label htmlFor="message-body">Message</label>
-          <textarea id="message-body" value={body} onChange={handleBodyChange} rows={5} />
-
-          <button type="submit" disabled={sendingMessage || !body.trim()}>
-            {sendingMessage ? 'Sending...' : 'Send message'}
+          <button
+            type="button"
+            onClick={handleSuggestReply}
+            disabled={suggestingReply}
+            className="button button-primary full-width"
+          >
+            {suggestingReply ? 'Searching knowledge base...' : 'Generate AI reply'}
           </button>
-        </form>
-      </section>
+
+          {suggestedReply ? (
+            <div className="suggested-reply-card">
+              <span className="answer-label">Suggested response</span>
+              <p>{suggestedReply}</p>
+              <button
+                type="button"
+                onClick={handleUseSuggestedReply}
+                className="button button-secondary full-width"
+              >
+                Use in message box
+              </button>
+            </div>
+          ) : (
+            <div className="empty-state compact ai-suggestion-empty">
+              <strong>Ready when you are</strong>
+              <span>Generate a reply from the latest customer message and your knowledge base.</span>
+            </div>
+          )}
+
+          <div className="ai-process-list">
+            <span><strong>1</strong> Find latest customer question</span>
+            <span><strong>2</strong> Retrieve relevant policy chunks</span>
+            <span><strong>3</strong> Generate a grounded response</span>
+          </div>
+        </aside>
+      </div>
     </main>
   );
 }

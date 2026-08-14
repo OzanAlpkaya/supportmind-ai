@@ -3,7 +3,9 @@ import { ChunkingService } from './chunking.service';
 describe('ChunkingService', () => {
   it('splits long text into chunks', () => {
     const service = new ChunkingService();
-    const text = ['Paragraph one.', 'Paragraph two.', 'Paragraph three.'].join('\n\n');
+    const text = ['Paragraph one.', 'Paragraph two.', 'Paragraph three.'].join(
+      '\n\n',
+    );
 
     const chunks = service.chunkText(text);
 

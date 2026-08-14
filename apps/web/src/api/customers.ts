@@ -1,4 +1,5 @@
 import { getAccessToken } from '../auth/tokenStorage';
+import { demoCreateCustomer, demoFetchCustomers, isDemoMode } from '../demo/demoApi';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:3000';
 
@@ -17,6 +18,10 @@ export type CreateCustomerInput = {
 };
 
 export async function fetchCustomers(workspaceId: string): Promise<Customer[]> {
+  if (isDemoMode) {
+    return demoFetchCustomers();
+  }
+
   const token = getAccessToken();
 
   if (!token) {
@@ -41,6 +46,10 @@ export async function createCustomer(
   workspaceId: string,
   input: CreateCustomerInput,
 ): Promise<Customer> {
+  if (isDemoMode) {
+    return demoCreateCustomer(input);
+  }
+
   const token = getAccessToken();
 
   if (!token) {

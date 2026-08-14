@@ -2,11 +2,12 @@ import { useState, type ChangeEvent, type SubmitEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { login } from '../api/auth';
 import { saveAccessToken } from '../auth/tokenStorage';
+import { isDemoMode } from '../demo/demoApi';
 
 const LoginPage = () => {
   const navigate = useNavigate();
-  const [email, setEmail] = useState('ozan@example.com');
-  const [password, setPassword] = useState('password123');
+  const [email, setEmail] = useState(isDemoMode ? 'demo@supportmind.ai' : '');
+  const [password, setPassword] = useState(isDemoMode ? 'password123' : '');
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -33,6 +34,13 @@ const LoginPage = () => {
         <div className="auth-brand">SupportMind AI</div>
         <h1>Welcome back</h1>
         <p>Login to manage conversations, knowledge base documents, and AI answers.</p>
+
+        {isDemoMode && (
+          <div className="demo-notice">
+            <strong>Interactive demo</strong>
+            <span>Credentials are prefilled. No external services or API keys are required.</span>
+          </div>
+        )}
 
         <form className="form-stack" onSubmit={handleSubmit}>
           <label className="field-label">

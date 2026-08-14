@@ -1,4 +1,5 @@
 import { getAccessToken, getCurrentWorkspaceId } from '../auth/tokenStorage';
+import { demoDashboardSummary, isDemoMode } from '../demo/demoApi';
 import type { ConversationListItem } from './conversations';
 import type { Document } from './documents';
 
@@ -36,6 +37,10 @@ function getAuthHeaders(): HeadersInit {
 }
 
 export async function fetchDashboardSummary(): Promise<DashboardSummary> {
+  if (isDemoMode) {
+    return demoDashboardSummary();
+  }
+
   const response = await fetch(`${API_BASE_URL}/dashboard/summary`, {
     headers: getAuthHeaders(),
   });

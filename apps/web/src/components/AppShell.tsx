@@ -1,5 +1,6 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { removeAccessToken, removeCurrentWorkspaceId } from '../auth/tokenStorage';
+import { isDemoMode } from '../demo/demoApi';
 
 const navItems = [
   { to: '/dashboard', label: 'Dashboard', icon: '⌘' },
@@ -40,6 +41,7 @@ export function AppShell() {
         </nav>
 
         <div className="sidebar-footer">
+          {isDemoMode && <div className="demo-badge">Interactive demo</div>}
           <div className="sidebar-status">
             <span className="status-dot" />
             <span>Workspace active</span>

@@ -34,7 +34,11 @@ export class DocumentsService {
     });
 
     if (document.status === DocumentStatus.PUBLISHED) {
-      await this.rebuildChunksForDocument(document.id, workspaceId, document.content);
+      await this.rebuildChunksForDocument(
+        document.id,
+        workspaceId,
+        document.content,
+      );
     }
 
     return document;
@@ -120,7 +124,11 @@ export class DocumentsService {
   async rebuildChunks(userId: string, workspaceId: string, documentId: string) {
     const document = await this.findOne(userId, workspaceId, documentId);
 
-    return this.rebuildChunksForDocument(document.id, workspaceId, document.content);
+    return this.rebuildChunksForDocument(
+      document.id,
+      workspaceId,
+      document.content,
+    );
   }
 
   async findChunks(userId: string, workspaceId: string, documentId: string) {
@@ -150,7 +158,9 @@ export class DocumentsService {
         content: chunk.content,
         chunkIndex: chunk.chunkIndex,
         characterCount: chunk.characterCount,
-        embedding: await this.embeddingsService.generateEmbedding(chunk.content),
+        embedding: await this.embeddingsService.generateEmbedding(
+          chunk.content,
+        ),
       })),
     );
 

@@ -130,7 +130,9 @@ export class WorkspacesService {
     const membership = await this.findMembershipOrThrow(userId, workspaceId);
 
     if (membership.role !== WorkspaceRole.OWNER) {
-      throw new ForbiddenException('Only workspace owners can perform this action');
+      throw new ForbiddenException(
+        'Only workspace owners can perform this action',
+      );
     }
 
     return membership;

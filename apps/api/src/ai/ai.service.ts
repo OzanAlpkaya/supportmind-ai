@@ -1,7 +1,10 @@
 import { Injectable, InternalServerErrorException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
-import { RelevantChunk, RetrievalService } from '../retrieval/retrieval.service';
+import {
+  RelevantChunk,
+  RetrievalService,
+} from '../retrieval/retrieval.service';
 import { WorkspacesService } from '../workspaces/workspaces.service';
 import { buildRagAnswerPrompt } from './prompt-builders/rag-answer.prompt';
 
@@ -27,14 +30,17 @@ export class AiService {
     const apiKey = this.configService.get<string>('OPENAI_API_KEY');
 
     if (!apiKey) {
-      throw new InternalServerErrorException('OPENAI_API_KEY is not configured');
+      throw new InternalServerErrorException(
+        'OPENAI_API_KEY is not configured',
+      );
     }
 
     this.openai = new OpenAI({
       apiKey,
     });
 
-    this.chatModel = this.configService.get<string>('OPENAI_CHAT_MODEL') ?? 'gpt-5.5';
+    this.chatModel =
+      this.configService.get<string>('OPENAI_CHAT_MODEL') ?? 'gpt-5.5';
   }
 
   async answerQuestion(

@@ -23,7 +23,11 @@ describe('AiService', () => {
       configService as never,
     );
 
-    const result = await service.answerQuestion('user-id', 'workspace-id', 'Unknown?');
+    const result = await service.answerQuestion(
+      'user-id',
+      'workspace-id',
+      'Unknown?',
+    );
 
     expect(result).toEqual({
       answer: 'I do not know based on the available knowledge base.',

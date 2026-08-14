@@ -1,4 +1,5 @@
 import { getAccessToken, getCurrentWorkspaceId } from '../auth/tokenStorage';
+import { demoAskAi, demoSuggestReply, isDemoMode } from '../demo/demoApi';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:3000';
 
@@ -36,6 +37,10 @@ function getAuthHeaders(): HeadersInit {
 }
 
 export async function askAi(question: string): Promise<AiAnswerResponse> {
+  if (isDemoMode) {
+    return demoAskAi(question);
+  }
+
   const response = await fetch(`${API_BASE_URL}/ai/answer`, {
     method: 'POST',
     headers: getAuthHeaders(),
@@ -52,6 +57,10 @@ export async function askAi(question: string): Promise<AiAnswerResponse> {
 export async function suggestConversationReply(
   conversationId: string,
 ): Promise<AiAnswerResponse> {
+  if (isDemoMode) {
+    return demoSuggestReply(conversationId);
+  }
+
   const response = await fetch(
     `${API_BASE_URL}/conversations/${conversationId}/ai-suggest-reply`,
     {

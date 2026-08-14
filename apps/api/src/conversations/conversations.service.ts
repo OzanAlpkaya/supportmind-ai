@@ -137,7 +137,11 @@ export class ConversationsService {
     conversationId: string,
     status: ConversationStatus,
   ) {
-    const conversation = await this.findOne(userId, workspaceId, conversationId);
+    const conversation = await this.findOne(
+      userId,
+      workspaceId,
+      conversationId,
+    );
 
     return this.prisma.conversation.update({
       where: {
@@ -162,13 +166,19 @@ export class ConversationsService {
     workspaceId: string,
     conversationId: string,
   ) {
-    const conversation = await this.findOne(userId, workspaceId, conversationId);
+    const conversation = await this.findOne(
+      userId,
+      workspaceId,
+      conversationId,
+    );
     const latestCustomerMessage = [...conversation.messages]
       .reverse()
       .find((message) => message.sender === MessageSender.CUSTOMER);
 
     if (!latestCustomerMessage) {
-      throw new NotFoundException('No customer message found for this conversation');
+      throw new NotFoundException(
+        'No customer message found for this conversation',
+      );
     }
 
     return this.aiService.generateWorkspaceAnswer(

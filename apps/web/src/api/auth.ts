@@ -1,3 +1,5 @@
+import { demoGetMe, demoLogin, isDemoMode } from '../demo/demoApi';
+
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:3000';
 
 export type AuthUser = {
@@ -16,6 +18,10 @@ type AuthPayload = {
 };
 
 export const login = async (payload: AuthPayload): Promise<AuthResponse> => {
+  if (isDemoMode) {
+    return demoLogin();
+  }
+
   const response = await fetch(`${API_BASE_URL}/auth/login`, {
     method: 'POST',
     headers: {
@@ -32,6 +38,10 @@ export const login = async (payload: AuthPayload): Promise<AuthResponse> => {
 };
 
 export const register = async (payload: AuthPayload): Promise<AuthResponse> => {
+  if (isDemoMode) {
+    return demoLogin();
+  }
+
   const response = await fetch(`${API_BASE_URL}/auth/register`, {
     method: 'POST',
     headers: {
@@ -48,6 +58,10 @@ export const register = async (payload: AuthPayload): Promise<AuthResponse> => {
 };
 
 export const getMe = async (token: string): Promise<AuthUser> => {
+  if (isDemoMode) {
+    return demoGetMe();
+  }
+
   const response = await fetch(`${API_BASE_URL}/auth/me`, {
     headers: {
       Authorization: `Bearer ${token}`,

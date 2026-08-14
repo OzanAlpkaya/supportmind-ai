@@ -41,7 +41,9 @@ export class ChunkingService {
         continue;
       }
 
-      const nextChunk = currentChunk ? `${currentChunk}\n\n${paragraph}` : paragraph;
+      const nextChunk = currentChunk
+        ? `${currentChunk}\n\n${paragraph}`
+        : paragraph;
 
       if (nextChunk.length <= maxCharacters) {
         currentChunk = nextChunk;
@@ -64,7 +66,10 @@ export class ChunkingService {
   }
 
   private normalizeText(text: string) {
-    return text.replace(/\r\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+    return text
+      .replace(/\r\n/g, '\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
   }
 
   private splitLongParagraph(paragraph: string, maxCharacters: number) {
